@@ -37,7 +37,7 @@ def ensure_page_title(raw: str) -> str:
     return title
 
 # Configuration
-DIST_DIR = Path('/Users/dingyao/.openclaw/workspace/dingyaoadvisory-website/dist')
+DIST_DIR = Path('/Users/dingyao/Documents/DingYao-Website/dingyaoadvisory-website/dist')
 BLOG_DIR = DIST_DIR / 'blog'
 TEMPLATE_FILE = BLOG_DIR / 'blog-template.html'
 

@@ -4,7 +4,7 @@
 import os
 import re
 
-BLOG_DIR = "/Users/dingyao/.openclaw/workspace/dingyaoadvisory-website/dist/blog"
+BLOG_DIR = "/Users/dingyao/Documents/DingYao-Website/dingyaoadvisory-website/dist/blog"
 
 # Files that already have the components (skip these)
 ALREADY_DONE = {

@@ -4,7 +4,7 @@ import json
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
 
-creds_path = '/Users/dingyao/.openclaw/secrets/hermes-gsc-service-account.json'
+creds_path = '/Users/dingyao/.hermes/secrets/hermes-gsc-service-account.json'
 with open(creds_path) as f:
     creds_info = json.load(f)
 

@@ -8,7 +8,7 @@ import os
 import re
 import sys
 
-DIST_DIR = "/Users/dingyao/.openclaw/workspace/dingyaoadvisory-website/dist"
+DIST_DIR = "/Users/dingyao/Documents/DingYao-Website/dingyaoadvisory-website/dist"
 
 # Standard Navigation template (TW version, will be adjusted for EN and subdirectories)
 NAV_TEMPLATE_TW = '''<!-- Navigation -->

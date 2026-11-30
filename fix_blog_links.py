@@ -4,7 +4,7 @@
 import os
 import re
 
-DIST = "/Users/dingyao/.openclaw/workspace/dingyaoadvisory-website/dist"
+DIST = "/Users/dingyao/Documents/DingYao-Website/dingyaoadvisory-website/dist"
 BLOG_DIR = os.path.join(DIST, 'blog')
 
 def fix_blog_links(filepath):

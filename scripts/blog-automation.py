@@ -22,7 +22,7 @@ from datetime import datetime
 from pathlib import Path
 
 # Configuration
-DIST_DIR = Path('/Users/dingyao/.openclaw/workspace/dingyaoadvisory-website/dist')
+DIST_DIR = Path('/Users/dingyao/Documents/DingYao-Website/dingyaoadvisory-website/dist')
 BLOG_DIR = DIST_DIR / 'blog'
 BLOG_HTML = DIST_DIR / 'blog.html'
 BLOG_EN_HTML = DIST_DIR / 'blog-en.html'

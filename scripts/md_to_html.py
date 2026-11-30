@@ -16,7 +16,7 @@ from pathlib import Path
 from datetime import datetime
 
 # Configuration
-TEMPLATE_FILE = Path('/Users/dingyao/.openclaw/workspace/dingyaoadvisory-website/dist/blog/blog-template.html')
+TEMPLATE_FILE = Path('/Users/dingyao/Documents/DingYao-Website/dingyaoadvisory-website/dist/blog/blog-template.html')
 
 # Category mapping
 CATEGORIES = {

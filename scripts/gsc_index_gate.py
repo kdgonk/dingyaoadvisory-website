@@ -24,7 +24,7 @@ import sys
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
 
-CREDS = '/Users/dingyao/.openclaw/secrets/hermes-gsc-service-account.json'
+CREDS = '/Users/dingyao/.hermes/secrets/hermes-gsc-service-account.json'
 SITE = 'sc-domain:dingyaoadvisory.tw'
 STATE = os.path.expanduser('~/.hermes/state/gsc_index_gate_S-20261019-01.json')
 SITEMAP = os.path.expanduser(

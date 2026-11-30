@@ -1,7 +1,7 @@
 #!/bin/bash
 # 批量為 HTML 檔案添加 APAC HUB 標籤
 
-DIST_DIR="/Users/dingyao/.openclaw/workspace/dingyaoadvisory-website/dist"
+DIST_DIR="/Users/dingyao/Documents/DingYao-Website/dingyaoadvisory-website/dist"
 
 # 需要添加 APAC HUB 的檔案
 FILES=(

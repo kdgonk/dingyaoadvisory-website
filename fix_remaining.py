@@ -5,7 +5,7 @@ import os
 import re
 import glob
 
-DIST = "/Users/dingyao/.openclaw/workspace/dingyaoadvisory-website/dist"
+DIST = "/Users/dingyao/Documents/DingYao-Website/dingyaoadvisory-website/dist"
 
 def fix_remaining_patterns(filepath):
     """Fix remaining /xxx/en patterns in -en.html files."""
