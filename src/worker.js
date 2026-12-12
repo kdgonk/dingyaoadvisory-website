@@ -22,6 +22,16 @@ const MAX_BODY_BYTES = 8192;
 //    ⇒ 名單成功，GA4 卻永遠不會有 generate_lead。
 //    解法：由 Worker 在「Chatwoot 真的建檔成功」之後直接送 Measurement Protocol，
 //    只依成功訊號觸發，不受前端／GTM／同意模式影響。
+//
+// 🔁 2026-12-12 複查（Ads 轉換「表單送出（lead_submit）」卡在「正在等待轉換」）：
+//    GTM v15（live，實抓 gtm.js 內 version:"15"）確實已有 tag 23「GA4 - L3 lead_submit」
+//    （gaawe，eventName=lead_submit，firing=CE lead_submit + CE generate_lead）與 tag 27
+//    Ads 全站代碼 AW-18429039488；GA4 keyEvent lead_submit 也已存在。設定沒缺。
+//    真正的缺口有兩個：
+//      (a) 同意模式預設 analytics_storage=denied → 沒點 cookie 同意的訪客，前端 GA4 命中
+//          完全不會產生（實測未同意時 0 個 /collect 請求），前端那條等於不存在；
+//      (b) v14/v15 是 12-11 才發布，之後沒有任何一筆表單送出（12-11 只有 7 個 page_view）。
+//    因此改由這條 MP 同一批多送 lead_submit（Ads 直接吃得到，不依賴前端與同意橫幅）。
 const GA4_MEASUREMENT_ID = 'G-4H4T55YXB0';
 
 // 只允許官網實際會送出的來源值，其他一律降級為 website，
@@ -233,18 +243,27 @@ async function sendGa4Lead(env, request, source) {
     const m = cookie.match(/_ga=GA\d\.\d\.(\d+\.\d+)/);
     if (!m) return;
     const category = /^lm_/.test(source) || source === 'lead_magnet' ? 'lead_magnet' : 'contact';
+    // 2026-12-12：同一筆可信收單送兩個事件，一次 POST。
+    //   generate_lead → 保留 90 天歷史序列（GA4 非 key event，純觀察用）。
+    //   lead_submit   → Ads 轉換動作「表單送出（lead_submit）」直接吃這個（GA4 key event 16525498202）。
+    // 為什麼兩顆都送：GA4 端 generate_lead 只有 1 筆（10/24 這條 MP），
+    // 前端 gtag('event','generate_lead') 那條 90 天 0 筆；Ads 等的是 lead_submit，
+    // 所以轉換資料只能靠這條伺服器端訊號，不能等前端修好。
+    const common = {
+      event_category: category,
+      event_label: source,
+      source,
+      lead_type: category,
+      lead_origin: 'worker_mp',
+      funnel_layer: 'L3',
+      engagement_time_msec: '1'
+    };
     const payload = {
       client_id: m[1],
-      events: [{
-        name: 'generate_lead',
-        params: {
-          event_category: category,
-          event_label: source,
-          source,
-          lead_origin: 'worker_mp',
-          engagement_time_msec: '1'
-        }
-      }]
+      events: [
+        { name: 'generate_lead', params: common },
+        { name: 'lead_submit', params: common }
+      ]
     };
     await fetch(
       'https://www.google-analytics.com/mp/collect?measurement_id=' + GA4_MEASUREMENT_ID
