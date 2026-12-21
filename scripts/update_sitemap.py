@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
 Titan 專用：增量維護 dist/sitemap.xml。
+⛔ 2026-12-21 起已停用（guard：執行即 exit 1）。sitemap 改逐行 patch <lastmod>，見檔尾 DISABLED_MESSAGE。
 
 規則：
 - 以現有 sitemap.xml 為基礎，保留所有現有格式、priority、hreflang 風格。
@@ -561,7 +562,20 @@ def audit(sample: int):
     return 0 if ok == len(picked) else 1
 
 
+DISABLED_MESSAGE = """⛔ scripts/update_sitemap.py 已停用（土星人 W53 週會 2026-12-21 決議）。
+   原因：2026-12-18 實測它會改寫 249 行 lastmod 往回調、並 drop 3 條 hreflang。
+   改用：逐行 patch dist/sitemap.xml 該批 URL 的 <lastmod>（diff 只該有那幾行），
+         例如 perl -0pi -e 's|(<loc>https://dingyaoadvisory.tw/blog/<slug></loc>\\s*)<lastmod>[^<]+</lastmod>|$1<lastmod>YYYY-MM-DD</lastmod>|' dist/sitemap.xml
+         （--offline／--audit 一樣停用；本腳本任何參數都 exit 1）"""
+
+
+def disabled_guard():
+    print(DISABLED_MESSAGE, file=sys.stderr)
+    sys.exit(1)
+
+
 if __name__ == '__main__':
+    disabled_guard()
     args = sys.argv[1:]
     offline = ('--offline' in args) or ('--no-live' in args)
     if '--audit' in args:
