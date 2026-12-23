@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750" role="img" aria-label="Dragon Chi 紀達成">
+  <defs>
+    <linearGradient id="dcg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0C1B33"/>
+      <stop offset="1" stop-color="#0A0E17"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#dcg)"/>
+  <text x="300" y="408" font-family="Georgia, 'Times New Roman', serif" font-size="120" fill="#C9A84C" text-anchor="middle" letter-spacing="10">DC</text>
+</svg>
